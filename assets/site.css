@@ -1,4 +1,4 @@
-/* Shared by every page: palette and themes, type, links, the theme toggle and the footer. Page layouts stay in each page. */
+/* Shared by every page: palette and themes, type, links, the theme toggle, the section bar and the footer. Page layouts stay in each page. */
 
 :root {
     --bg: #fff;
@@ -155,6 +155,51 @@ section + section {
     display: none;
 }
 
+/* Section bar: appears across the top once the masthead has scrolled away. Links within the page are grey; blue is for links that leave it. */
+
+html:has(.sections) {
+    scroll-padding-top: 84px;
+}
+
+.sections {
+    align-items: baseline;
+    background: var(--bg);
+    box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 10%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 15px;
+    gap: 2px 20px;
+    left: 0;
+    padding: 14px max(24px, calc((100% - var(--column)) / 2));
+    position: fixed;
+    right: 0;
+    top: 0;
+    transition: opacity 0.15s, visibility 0.15s;
+    z-index: 5;
+}
+
+.sections:not([data-past-masthead]) {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.sections a {
+    color: var(--muted);
+}
+
+.sections a:hover,
+.sections a:focus-visible,
+.sections a[aria-current] {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.sections .sections-name {
+    color: var(--ink);
+    font-size: 17px;
+    margin-right: auto;
+}
+
 /* Footer */
 
 footer {
@@ -196,6 +241,15 @@ footer {
         margin-top: 48px;
     }
 
+    .sections {
+        gap: 2px 16px;
+        padding: 12px 20px;
+    }
+
+    .sections .sections-name {
+        display: none;
+    }
+
     footer {
         margin-top: 64px;
     }
@@ -204,5 +258,9 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .sections {
+        transition: none;
     }
 }
